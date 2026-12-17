@@ -1,0 +1,36 @@
+---
+title: Publications
+library: true
+view: publications
+description: "Search papers by Dongbin Xiu and collaborators on flow map learning, delay closure, stochastic dynamics, and applications. Find journal links, preprints, and BibTeX."
+---
+
+::: {.frame .page-body}
+::: {.intro}
+
+# Publications
+
+Research on flow map learning and observable dynamics by Dongbin Xiu and collaborators. Journal articles and their preprints share one entry.
+
+[How to cite FML](#citation-guide){.textlink} [Download all BibTeX](downloads/fml.bib){.textlink download="fml.bib"}
+
+:::
+
+{{< include _includes/papers.qmd >}}
+
+::: {.cite-guide}
+## How to cite FML {#citation-guide}
+
+Cite the method or result you use. The links below lead to the corresponding paper and its BibTeX record.
+
+- **Finite-time maps** — [Qin, Wu and Xiu (2019)](#QinWuXiu2019).
+- **Partially observed dynamics with memory** — [Fu, Chang and Xiu (2020)](#FuChangXiu2020).
+- **Time-dependent inputs** — [Qin, Chen, Jakeman and Xiu (2021)](#QinEtAl2021Inputs).
+- **Implementation and benchmarks** — [Churchill and Xiu (2023)](#ChurchillXiu2023Overview).
+- **Stochastic FML** — [Chen and Xiu (2024)](#ChenXiu2024Stochastic).
+- **Predictability and delay closure** — [Liu and Xiu (2026)](#LiuXiu2026Observables).
+- **Semigroup closure for the heat equation** — [Han, Xiu and Zikatanov (2026)](#HanXiuZikatanov2026).
+
+[Back to publications](#main){.textlink}
+:::
+:::

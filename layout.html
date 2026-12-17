@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$if(home)$Flow Map Learning · Dongbin Xiu$else$$pagetitle$ · Flow Map Learning$endif$</title>
+<meta name="description" content="$description$">
+<meta name="theme-color" content="#f7fbfa">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+$if(home)$<script src="assets/lorenz.js" defer></script>$endif$
+$for(header-includes)$$header-includes$$endfor$
+</head>
+<body class="$view$">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="frame navigation">
+<a class="brand" href="index.html" aria-label="Flow Map Learning home"><img src="assets/mark.svg" width="44" height="42" alt="">FML</a>
+<button class="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+<nav id="nav" aria-label="Main navigation">
+<a href="index.html" $if(home)$aria-current="page"$endif$>Overview</a>
+<a href="tutorial.html" $if(lesson)$aria-current="page"$endif$>Tutorial</a>
+<a href="publications.html" $if(library)$aria-current="page"$endif$>Publications</a>
+<a href="benchmarks.html" $if(bench)$aria-current="page"$endif$>Benchmarks</a>
+<a href="related.html" $if(community)$aria-current="page"$endif$>Related work</a>
+</nav></div></header>
+<main id="main">
+$body$
+</main>
+<footer><div class="frame footer-content">
+<div><a href="index.html" class="footer-title">Flow Map Learning</a>
+<p><a href="https://sites.google.com/view/dongbin-xiu/home">Dongbin Xiu</a> · Department of Mathematics, The Ohio State University</p></div>
+<div class="footer-links"><a href="publications.html#citation-guide">How to cite FML</a><a href="related.html#suggest">Suggest a paper</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - tutorial.qmd
+    - publications.qmd
+    - benchmarks.qmd
+    - related.qmd
+  resources:
+    - assets/
+    - downloads/
+website:
+  title: "Flow Map Learning"
+  search: false
+format:
+  html:
+    theme: none
+    template: layout.html
+    html-math-method: mathml
+    section-divs: false
+    toc: false
+    anchor-sections: false
+    link-external-icon: false
+    highlight-style: none
+    smooth-scroll: false
+    code-copy: false
+    minimal: true
+    wrap: none
+lang: en

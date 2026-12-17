@@ -1,0 +1,66 @@
+---
+title: Flow Map Learning
+home: true
+view: overview
+description: "An introduction to flow map learning, delay closure, and the prediction of observable dynamics. Research, papers, and numerical benchmarks from Dongbin Xiu and collaborators."
+---
+
+::: {.hero}
+::: {.frame .hero-inner}
+::: {.hero-copy}
+
+[Dongbin Xiu](https://sites.google.com/view/dongbin-xiu/home) [The Ohio State University]{.affiliation}
+
+# Flow Map Learning
+
+How much history do we need to predict the next measurement? [Flow map learning (FML)]{.em} approximates the finite-time evolution of a system directly from data. With partial observations, it can use past measurements to predict the next one without reconstructing the full state.
+
+[Start the tutorial](tutorial.qmd){.button} [Explore publications](publications.qmd){.textlink}
+
+:::
+
+```{=html}
+<figure class="lorenz">
+<img id="orbit" src="assets/trajectory.svg" width="600" height="380" alt="Lorenz 63 trajectory in the x–z plane. Nine observations a tenth of a time unit apart are marked in orange.">
+<figcaption><div class="switch" role="group" aria-label="View of the Lorenz system" hidden><button type="button" aria-pressed="true" data-plot="phase">Phase portrait</button><button type="button" aria-pressed="false" data-plot="signal">Time series</button></div>
+<span id="plotlabel" aria-live="polite">Lorenz 63 · <i>x</i> and <i>z</i></span></figcaption>
+</figure>
+```
+:::
+:::
+
+::: {.frame .twocol}
+::: {.paths}
+
+## Learning from observations
+
+::: {.path}
+### [From states to flow maps](tutorial.qmd#flow-map)
+Use pairs of observations to learn how a state advances over a fixed time interval.
+:::
+
+::: {.path}
+### [Why memory matters](tutorial.qmd#closure)
+See two states with the same measurement produce different futures. Derive an exact predictor from two consecutive readings.
+:::
+
+::: {.path}
+### [Reproduce a benchmark](benchmarks.qmd)
+Try a damped oscillator, the Lorenz system, or one of three other test problems using the original files.
+:::
+
+::: {.path}
+### [How to cite FML](publications.qmd#citation-guide)
+Find the right reference for a method, theoretical result, or application.
+:::
+:::
+::: {.recent}
+
+## Recent work
+
+{{< include _includes/recent.qmd >}}
+
+[All papers](publications.qmd){.textlink}
+
+:::
+:::

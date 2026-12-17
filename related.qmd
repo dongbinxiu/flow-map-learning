@@ -1,0 +1,35 @@
+---
+title: Related work
+community: true
+view: related
+description: "An editorial selection of external research on flow map learning and related methods, personally reviewed by Dongbin Xiu."
+---
+
+::: {.frame .page-body .reading}
+::: {.intro}
+
+# Related work
+
+This collection highlights work by other researchers on flow map learning, observable dynamics and closely related numerical methods. Dongbin Xiu personally reviews each proposed entry for relevance and scientific quality before deciding whether to include it.
+
+[Suggest a paper](#suggest){.textlink} [Selection policy](#selection){.textlink}
+:::
+
+## Selected papers
+
+{{< include _includes/related.qmd >}}
+
+## Suggest a paper {#suggest}
+
+Authors and readers may suggest a public paper or preprint. Provide the title, authors, a stable link to the work, and two or three sentences explaining its contribution and connection to FML. A link to arXiv, the publisher, or the authors’ own repository is sufficient. Please omit attachments and confidential material.
+
+{{< include _includes/intake.qmd >}}
+
+## Selection policy {#selection}
+
+The editor considers both submitted papers and papers identified through literature searches. Suggestions are reviewed privately. Only work explicitly approved by Dongbin Xiu appears in this collection.
+
+Each listing consists of a link and a short description. Selection is an informal editorial judgment. It does not constitute journal peer review, certification, or endorsement of the results.
+
+The authors and external hosts retain responsibility for their materials. This site does not host the linked papers or assume responsibility for their content, accuracy, availability, or later revisions.
+:::

@@ -1,0 +1,56 @@
+---
+title: Benchmarks
+bench: true
+view: benchmarks
+description: "The five original Churchill and Xiu FML benchmarks with reproducibility files, a tutorial notebook, and the DUE software library."
+---
+
+::: {.frame .page-body .reading}
+::: {.intro}
+
+# Benchmarks
+
+The five problems in [Churchill and Xiu (2023)](publications.qmd#ChurchillXiu2023Overview) compare learning from full and partial observations. Each section below links to the paper’s experimental setup and the original archive on Google Drive.
+
+[All five problems](https://drive.google.com/file/d/1C4MHr9aij8m_tpPYbndmvOBOAdHGRSC_/view?usp=drive_link){.button} [Read the paper](https://arxiv.org/abs/2307.11013){.textlink}
+
+:::
+
+## Small decaying linear system
+
+Start with two coupled variables. Observe just the first component and examine the role of memory in a forecast. The [worked tutorial](tutorial.qmd) derives an exact recurrence for this case.
+
+[Problem 1 files](https://drive.google.com/file/d/18eXpbaYnGqqRXw519KIT6Qaj_iQ87HT3/view?usp=drive_link){.textlink} [Section 5.1](https://arxiv.org/pdf/2307.11013#page=10){.textlink}
+
+## Oscillatory linear system
+
+Two coupled variables oscillate while their amplitudes decay. Check whether a learned model captures both the phase of the oscillation and its decay over many periods.
+
+[Problem 2 files](https://drive.google.com/file/d/1NdUQ6RvRHjBQ1mD7oxJzk0LkrA_qNDze/view?usp=drive_link){.textlink} [Section 5.2](https://arxiv.org/pdf/2307.11013#page=11){.textlink}
+
+## Nonlinear pendulum
+
+Compare fixed and varying damping coefficients, then predict the angle using only angle measurements. The angular velocity is hidden in the last experiment.
+
+[Problem 3 files](https://drive.google.com/file/d/1QpVWsfXgqqEAru3cqwZILvjFAsL7kFFp/view?usp=drive_link){.textlink} [Section 5.3](https://arxiv.org/pdf/2307.11013#page=14){.textlink}
+
+## Lorenz 63
+
+Compare forecasts using three, two, and one observed coordinates. For longer times, examine statistics as well as pointwise errors. The [chaotic systems study](publications.qmd#ChurchillXiu2022Chaos) describes further diagnostics.
+
+[Problem 4 files](https://drive.google.com/file/d/1PInBY1kcs-j_XH1skRyR4j2mfPizXjyj/view?usp=drive_link){.textlink} [Section 5.4](https://arxiv.org/pdf/2307.11013#page=16){.textlink}
+
+## Higher-dimensional linear system
+
+Advance the first ten variables of a twenty-dimensional system. The appendix to the paper specifies the coupling matrices, so the experiment can be reconstructed independently.
+
+[Problem 5 files](https://drive.google.com/file/d/1BZw9wXN_UmvkRIS0hWCwKghMCGkaKYCR/view?usp=drive_link){.textlink} [Section 5.5](https://arxiv.org/pdf/2307.11013#page=24){.textlink}
+
+::: {.aside}
+## Software
+
+The **Deep Unknown Equations (DUE)** library provides examples and input formats for modeling time series and spatiotemporal data. For a small example using NumPy alone for the fit, try the [delay tutorial notebook](downloads/FML_Delay_Tutorial.ipynb){download="FML_Delay_Tutorial.ipynb"}.
+
+[DUE on GitHub](https://github.com/AI4Equations/due){.textlink} [SIAM Review article](publications.qmd#ChenWuXiu2025DUE){.textlink}
+:::
+:::

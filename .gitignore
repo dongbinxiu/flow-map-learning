@@ -1,0 +1,17 @@
+_site/
+.quarto/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.openai/
+_includes/
+downloads/fml.bib
+downloads/cite/
+.env
+private/
+
+/.quarto/
+**/*.quarto_ipynb
+
+assets/trajectory.svg

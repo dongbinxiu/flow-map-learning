@@ -1,0 +1,91 @@
+---
+title: How much history is enough?
+lesson: true
+view: tutorial
+description: "A short tutorial on flow map learning and exact delay closure. Learn a scalar recurrence from a two-dimensional system and test the result on new trajectories."
+---
+
+::: {.frame .page-body .reading}
+::: {.intro}
+
+# How much history is enough?
+
+Two experiments produce the same measurement at the current time. Must their next measurements agree? We can answer this question exactly for the [first FML benchmark](benchmarks.qmd), then learn the predictor from data.
+
+[Download notebook](downloads/FML_Delay_Tutorial.ipynb){.button download="FML_Delay_Tutorial.ipynb"} [Original experiment](https://arxiv.org/pdf/2307.11013#page=10){.textlink}
+
+:::
+
+## A finite-time flow map {#flow-map}
+
+For an autonomous system with state $y(t)$, let $\Phi_\Delta$ advance the state over a time interval $\Delta$. With $y_n=y(n\Delta)$, we have
+
+$$y_{n+1}=\Phi_\Delta(y_n).$$
+
+Flow map learning uses observed trajectories to approximate this update. A common choice is to fit the increment $y_{n+1}-y_n$ and add the prediction to $y_n$. Iterating the learned map gives a forecast without requiring derivative measurements.
+
+What if we observe only $x_n=b(y_n)$? Two states may produce the same $x_n$ and different $x_{n+1}$. We then ask whether a history of $m$ observations gives a closed relation
+
+$$x_{n+1}=G(x_n,x_{n-1},\ldots,x_{n-m+1}).$$
+
+Here $m$ counts the **current reading and all earlier readings used**. A predictor with two samples uses one delay.
+
+## Two states, one measurement
+
+Consider the system from Section 5.1 of [Churchill and Xiu](publications.qmd#ChurchillXiu2023Overview). Observe only the first component at intervals of $\Delta=0.01$.
+
+$$\dot y=Ay,\qquad A=\begin{pmatrix}1 & -4\\4 & -7\end{pmatrix},\qquad x_n=y_1(n\Delta).$$
+
+The two states $(1,0.25)$ and $(1,1.75)$ both give $x_0=1$. Their next readings are approximately $0.999559$ and $0.941332$. No single-valued function of $x_0$ can predict both correctly.
+
+## An exact delay closure {#closure}
+
+Write $A=-3I+N$. Direct multiplication gives $N^2=0$. The sampled flow map is linear, with matrix
+
+$$B=e^{\Delta A}=q(I+\Delta N),\qquad q=e^{-3\Delta}.$$
+
+It follows that $(B-qI)^2=0$. Apply the identity to $y_{n-1}$ and take the first coordinate.
+
+::: {.result}
+
+$$x_{n+1}=2q\,x_n-q^2 x_{n-1}.$$
+
+:::
+
+Two consecutive readings suffice for every initial state. The counterexample above shows that two are also necessary. We can now advance the measurement without reconstructing the hidden coordinate.
+
+## Fit the map from data
+
+Collect consecutive triples from the training trajectories. Fit $c_0$ and $c_1$ by least squares, using the two most recent observations as inputs and the next one as the target. The matrix $A$ plays no role in the fit.
+
+```python
+# Each row of x is one training trajectory.
+windows = np.lib.stride_tricks.sliding_window_view(x, 3, axis=1)
+inputs = windows[..., :2][..., ::-1].reshape(-1, 2)
+target = windows[..., 2].ravel()
+c0, c1 = np.linalg.lstsq(inputs, target, rcond=None)[0]
+```
+
+The [companion notebook](downloads/FML_Delay_Tutorial.ipynb){download="FML_Delay_Tutorial.ipynb"} uses six noise-free observations from each of 256 training trajectories. The fitted coefficients agree with $(2q,-q^2)$ to numerical precision. We then supply the first two values on each of 100 new trajectories and predict the next 199, using only model predictions after initialization.
+
+<img class="fit-chart" src="assets/fit.png" alt="Two trajectories start at the same first coordinate and then separate. For the second trajectory the two-sample fit follows the exact solution, while the one-sample fit misses the sign change." width="1530" height="566">
+
+| Predictor | Maximum absolute error |
+|:--|--:|
+| Current reading only | $8.73\times 10^{-1}$ |
+| Current and previous reading | $4.59\times 10^{-13}$ |
+
+The published neural-network experiment used ten past readings. That was an empirical training choice. The calculation above establishes the minimum for an exact recurrence in this noiseless problem. The best fitted window can change with noise, conditioning, model class and prediction horizon.
+
+## What changes in larger systems?
+
+For a sampled linear system $y_{n+1}=By_n$ with scalar output $x_n=c^Ty_n$, a sufficient condition for an $m$-sample recurrence is
+
+$$c^TB^m\in\operatorname{span}\{c^T,c^TB,\ldots,c^TB^{m-1}\}.$$
+
+The first such $m$ gives the minimal linear recurrence length over all states. Even for a fixed system, changing the observation can change this length. Try measuring $y_1-y_2$ in the example above. Its evolution closes with the current sample alone.
+
+For the general question of predictability and the different assumptions needed for nonlinear systems, see [Liu and Xiu](publications.qmd#LiuXiu2026Observables). For point observations of a spatially discretized heat equation, see [Han, Xiu and Zikatanov](publications.qmd#HanXiuZikatanov2026).
+
+[Explore all benchmarks](benchmarks.qmd){.button}
+:::
