@@ -13,6 +13,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      checksums: ${{ steps.manifest.outputs.files }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,9 +32,18 @@ jobs:
         run: |
           python scripts/test_editorial.py
           python scripts/build.py
+      - name: Record checksums for the public pages and downloads
+        id: manifest
+        working-directory: _site
+        run: |
+          {
+            echo 'files<<END'
+            sha256sum *.html assets/*.js assets/style.css downloads/fml.bib downloads/FML_Delay_Tutorial.ipynb
+            echo END
+          } >> "$GITHUB_OUTPUT"
       - name: Upload only the published directory
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
@@ -49,7 +60,30 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      site_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Publish to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Compare the live website with the build
+        shell: bash
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.site_url }}
+          CHECKSUMS: ${{ needs.build.outputs.checksums }}
+        run: |
+          test -n "$SITE_URL"
+          test -n "$CHECKSUMS"
+          while read -r digest path; do
+            curl --proto '=https' --fail --silent --show-error --location \
+              --retry 3 --retry-all-errors --max-time 20 --create-dirs \
+              --output "$path" "${SITE_URL%/}/$path?rev=$GITHUB_SHA"
+          done <<< "$CHECKSUMS"
+          sha256sum --check - <<< "$CHECKSUMS"
