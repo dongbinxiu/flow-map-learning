@@ -43,6 +43,7 @@
   eprint = {2608.25421},
   arxivurl = {https://arxiv.org/abs/2608.25421},
   url = {https://arxiv.org/abs/2608.25421},
+  code = {https://github.com/yJesseChen/SDENF-v1},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Jump processes},
   annote = {Use short simulations of reaction networks to learn the distribution of the state at a chosen future time. The learned transition model advances the system over many individual reaction events.}
@@ -92,20 +93,25 @@
   eprint = {2406.15747},
   arxivurl = {https://arxiv.org/abs/2406.15747},
   url = {https://doi.org/10.1137/24M1671207},
+  code = {https://github.com/yJesseChen/SDENF-v1},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Inputs},
   annote = {Train on pairs of excitation signals and stochastic responses. Then test the predicted response distribution under signals that were absent from the training set.}
 }
 
-@misc{LiuXiu2026Observables,
+@article{LiuXiu2026Observables,
   author = {Xinyu Liu and Dongbin Xiu},
   title = {Predictability of Observables of Dynamical Systems},
-  howpublished = {arXiv preprint arXiv:2603.20641},
+  journal = {Journal of Machine Learning for Modeling and Computing},
+  volume = {7},
+  number = {2},
+  pages = {61--72},
+  doi = {10.1615/JMachLearnModelComput.2026064194},
   year = {2026},
   archivePrefix = {arXiv},
   eprint = {2603.20641},
   arxivurl = {https://arxiv.org/abs/2603.20641},
-  url = {https://arxiv.org/abs/2603.20641},
+  url = {https://doi.org/10.1615/JMachLearnModelComput.2026064194},
   section = {Memory and closure},
   keywords = {Theory, Observables, Delay closure},
   annote = {For linear systems, the authors derive a minimal-order differential closure and a discrete delay representation. For nonlinear systems they study approximate prediction under diminishing ambiguity.}
@@ -161,9 +167,25 @@
   eprint = {2410.03108},
   arxivurl = {https://arxiv.org/abs/2410.03108},
   url = {https://doi.org/10.1137/24M1699589},
+  code = {https://github.com/YanfangLiu11/Conditional-Diffusion-Model-for-SDE-Learning},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Conditional diffusion},
   annote = {Approximate a stochastic flow map with a conditional diffusion model. The method estimates the score from trajectory data without training a separate score network.}
+}
+
+@article{SuChouXiu2024Partial,
+  author = {Wei-Hung Su and Ching-Shan Chou and Dongbin Xiu},
+  title = {Data-Driven Modeling of Partially Observed Biological Systems},
+  journal = {Communications on Applied Mathematics and Computation},
+  volume = {6},
+  number = {1},
+  pages = {739--754},
+  doi = {10.1007/s42967-023-00317-2},
+  year = {2024},
+  url = {https://doi.org/10.1007/s42967-023-00317-2},
+  section = {Applications},
+  keywords = {Applications, Memory, Partial observation, Hidden parameters, Bifurcations},
+  annote = {A neural network uses recent observations to predict the measured variables when other states and parameters are hidden. The examples test whether the learned dynamics reproduce bifurcations as unobserved parameters vary.}
 }
 
 @article{ChenXiu2024Stochastic,
@@ -178,6 +200,7 @@
   eprint = {2305.03874},
   arxivurl = {https://arxiv.org/abs/2305.03874},
   url = {https://doi.org/10.1016/j.jcp.2024.112984},
+  code = {https://github.com/yJesseChen/SDEGANs-v1},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Generative models},
   annote = {Learn a deterministic submap and then a generative model of the stochastic contribution. The numerical target is the distribution of future states, which changes how predictions are tested.}
@@ -196,6 +219,7 @@
   eprint = {2312.10001},
   arxivurl = {https://arxiv.org/abs/2312.10001},
   url = {https://doi.org/10.1615/JMachLearnModelComput.2024055773},
+  code = {https://github.com/AtticusXu/Modeling-Unknown-Stochastic-Dynamical-System-via-Autoencoder},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Autoencoders},
   annote = {An encoder infers latent random inputs from trajectory data. After training, the decoder generates transitions from a current state and a new draw of the latent variables.}
@@ -214,6 +238,7 @@
   eprint = {2408.14821},
   arxivurl = {https://arxiv.org/abs/2408.14821},
   url = {https://doi.org/10.3934/ammc.2024018},
+  code = {https://github.com/yJesseChen/SDENF-v1},
   section = {Stochastic FML},
   keywords = {Stochastic FML, Multiscale systems},
   annote = {Use observations of the slow variables to train a generative model of their effective evolution. The examples examine the distribution of those variables on the time scale of interest.}
@@ -339,6 +364,21 @@
   section = {PDEs},
   keywords = {PDEs, Nodal space},
   annote = {Use values at measurement nodes as the input and output of the map. Examples on structured and unstructured grids illustrate the role of the spatial representation.}
+}
+
+@article{SuChouXiu2021ODE,
+  author = {Wei-Hung Su and Ching-Shan Chou and Dongbin Xiu},
+  title = {Deep Learning of Biological Models from Data: Applications to {ODE} Models},
+  journal = {Bulletin of Mathematical Biology},
+  volume = {83},
+  number = {3},
+  pages = {19},
+  doi = {10.1007/s11538-020-00851-7},
+  year = {2021},
+  url = {https://doi.org/10.1007/s11538-020-00851-7},
+  section = {Applications},
+  keywords = {Applications, Deterministic FML, Biological systems, ODEs},
+  annote = {A residual network learns a finite-time update from pairs of observations. Iterating the map gives predictions for the SEIR, Morris-Lecar and Hodgkin-Huxley models.}
 }
 
 @article{ChenXiu2021Residual,
